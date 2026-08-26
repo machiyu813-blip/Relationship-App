@@ -1,0 +1,73 @@
+<view class="tasks-page">
+  <view class="mode-tabs">
+    <button class="mode-tab {{mode === 'list' ? 'active' : ''}}" data-mode="list" bindtap="switchMode">任务</button>
+    <button class="mode-tab {{mode === 'create' ? 'active' : ''}}" data-mode="create" bindtap="switchMode">发布</button>
+    <button class="mode-tab {{mode === 'bonus' ? 'active' : ''}}" data-mode="bonus" bindtap="switchMode">今天夸夸 TA</button>
+  </view>
+
+  <view wx:if="{{mode === 'list'}}">
+    <view class="section-title">正在进行的小事</view>
+    <view class="empty cp-card" wx:if="{{tasks.length === 0}}">
+      还没有任务。可以给彼此发一个轻轻的小约定。
+    </view>
+    <view class="task-card cp-card" wx:for="{{tasks}}" wx:key="_id">
+      <view class="task-topline">
+        <view class="task-title">{{item.title}}</view>
+        <view class="task-points">{{item.points}} 分</view>
+      </view>
+      <view class="task-copy">{{item.description}}</view>
+      <view class="task-status">状态：{{item.status}}</view>
+      <view class="task-actions">
+        <button wx:if="{{item.status === 'open'}}" class="small-button" data-id="{{item._id}}" bindtap="submitTaskDone">提交完成</button>
+        <button wx:if="{{item.status === 'submitted'}}" class="small-button primary" data-id="{{item._id}}" bindtap="confirmTaskDone">确认完成</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{mode === 'create'}}">
+    <view class="section-title">发布一个小任务</view>
+    <view class="form-card cp-card">
+      <view class="field-label">这个任务谁来完成？</view>
+      <view class="role-row">
+        <button class="choice {{taskForm.performerRole === 'me' ? 'active' : ''}}" data-role="me" bindtap="selectPerformer">我来完成</button>
+        <button class="choice {{taskForm.performerRole === 'ta' ? 'active' : ''}}" data-role="ta" bindtap="selectPerformer">TA 来完成</button>
+      </view>
+
+      <view class="field-label">常用模板</view>
+      <view class="template-list">
+        <button class="template-chip" wx:for="{{taskTemplates}}" wx:key="title" data-title="{{item.title}}" bindtap="applyTemplate">{{item.title}}</button>
+      </view>
+
+      <view class="field-label">任务名称</view>
+      <input class="text-input" value="{{taskForm.title}}" placeholder="比如：今晚语音一会儿" bindinput="inputTaskTitle" />
+
+      <view class="field-label">补充说明</view>
+      <textarea class="text-area" value="{{taskForm.description}}" placeholder="写一点温柔的说明" bindinput="inputTaskDescription" />
+
+      <view class="field-label">积分</view>
+      <view class="preset-row">
+        <button class="choice {{taskForm.points === item.points ? 'active' : ''}}" wx:for="{{taskPointPresets}}" wx:key="points" data-points="{{item.points}}" bindtap="selectTaskPoints">{{item.label}} · {{item.points}}</button>
+      </view>
+      <input class="text-input" type="number" value="{{taskForm.points}}" bindinput="inputTaskPoints" />
+
+      <button class="cp-primary-button submit-button" bindtap="submitCreateTask">发布任务</button>
+    </view>
+  </view>
+
+  <view wx:if="{{mode === 'bonus'}}">
+    <view class="section-title">今天夸夸 TA</view>
+    <view class="form-card cp-card">
+      <view class="bonus-copy">不用先发任务。对方今天做了让你开心的小事，就直接记下来。</view>
+
+      <view class="field-label">想给多少分？</view>
+      <view class="preset-row">
+        <button class="choice {{bonusPoints === item.points ? 'active' : ''}}" wx:for="{{bonusPointPresets}}" wx:key="points" data-points="{{item.points}}" bindtap="selectBonusPoints">{{item.label}} · {{item.points}}</button>
+      </view>
+
+      <view class="field-label">为什么想夸 TA？</view>
+      <textarea class="text-area" value="{{bonusReason}}" placeholder="比如：忙了一天还记得关心我" bindinput="inputBonusReason" />
+
+      <button class="cp-primary-button submit-button" bindtap="submitBonusEntry">送出夸夸</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,64 @@
+<view class="today-page">
+  <image class="today-bg" src="/images/today-watercolor-bg.jpg" mode="aspectFill"></image>
+  <view class="today-overlay">
+    <view class="hero-text">
+      <view class="eyebrow">今日</view>
+      <view class="title">今天也好好陪着彼此</view>
+      <view class="hero-copy">把想做的小事、想给的照顾，都放进我们的小世界里。</view>
+      <view class="date-reminder" wx:if="{{specialDateReminder}}">{{specialDateReminder.text}}</view>
+    </view>
+
+    <view class="content-stack">
+      <view class="section-title">我们的积分</view>
+      <view class="points-grid" wx:if="{{points.length > 0}}">
+        <view class="note-card point-card" wx:for="{{points}}" wx:key="role">
+          <view class="point-name">{{item.name}}</view>
+          <view class="point-value">{{item.availablePoints}} 分</view>
+          <view class="point-reserved">待兑现 {{item.reservedPoints}} 分</view>
+        </view>
+      </view>
+      <view class="empty compact-note" wx:else>
+        <view wx:if="{{loading}}">正在读取我们的积分...</view>
+        <view wx:else>绑定 OpenID 后，这里会显示我们各自的积分。</view>
+      </view>
+
+      <view class="wish-section" wx:if="{{wishSeason && wishCards.length > 0}}">
+        <view class="section-title">这个阶段的小期待</view>
+        <view class="note-card wish-card">
+          <view class="wish-head">
+            <view class="wish-name">{{wishSeason.name}}</view>
+            <view class="wish-target">{{wishSeason.targetPoints}} 分</view>
+          </view>
+          <view class="wish-row" wx:for="{{wishCards}}" wx:key="role">
+            <view class="wish-meta">
+              <view>{{item.name}}</view>
+              <view>还差 {{item.remainingPoints}} 分</view>
+            </view>
+            <view class="progress-track">
+              <view class="progress-fill" style="width: {{item.progress}}%;"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-title">待处理的小事</view>
+      <view class="empty compact-note" wx:if="{{reminders.length === 0}}">现在没有要处理的小事，今天轻轻松松。</view>
+      <view class="note-card reminder" wx:for="{{reminders}}" wx:key="id">{{item.text}}</view>
+
+      <view class="quick-actions">
+        <view class="action-card note-card" bindtap="goBonus">
+          <view class="action-title">夸夸 TA</view>
+          <view class="action-copy">给对方加一点甜</view>
+        </view>
+        <view class="action-card note-card" bindtap="goTaskCreate">
+          <view class="action-title">发小任务</view>
+          <view class="action-copy">把关心变成约定</view>
+        </view>
+        <view class="action-card note-card" bindtap="goRewards">
+          <view class="action-title">换奖励</view>
+          <view class="action-copy">安排吃的、花或照顾</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

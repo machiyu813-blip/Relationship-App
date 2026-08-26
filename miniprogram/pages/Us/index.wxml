@@ -1,0 +1,44 @@
+<view class="us-page">
+  <view class="hero cp-card">
+    <view class="eyebrow">我们</view>
+    <view class="title">把被认真对待的小事留在这里</view>
+  </view>
+
+  <view class="section-title">我们的积分</view>
+  <view class="points-grid" wx:if="{{points.length > 0}}">
+    <view class="point-card cp-card" wx:for="{{points}}" wx:key="role">
+      <view class="point-name">{{item.name}}</view>
+      <view class="point-value">{{item.availablePoints}} 分</view>
+      <view class="point-meta">待兑现 {{item.reservedPoints}} 分 · 累计 {{item.totalEarnedPoints}} 分</view>
+    </view>
+  </view>
+  <view class="empty cp-card" wx:else>绑定后，这里会显示我们各自的积分。</view>
+
+  <view class="section-title">积分明细</view>
+  <view class="empty cp-card" wx:if="{{historyRows.length === 0}}">还没有积分变化。第一条记录会从任务确认或今天夸夸 TA 开始。</view>
+  <view class="history-row cp-card" wx:for="{{historyRows}}" wx:key="id">
+    <view class="history-title">{{item.title}}</view>
+    <view class="history-reason">{{item.reason}}</view>
+  </view>
+
+  <view class="section-title">她的偏好</view>
+  <view class="pref-card cp-card">
+    <view class="pref-label">喜欢</view>
+    <view class="chip-row">
+      <view class="chip" wx:for="{{preferences.likes}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view class="pref-label second">不吃</view>
+    <view class="chip-row">
+      <view class="chip warning" wx:for="{{preferences.dislikes}}" wx:key="*this">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">重要日子</view>
+  <view class="date-card cp-card" wx:for="{{specialDates}}" wx:key="name">
+    <view>
+      <view class="date-name">{{item.name}}</view>
+      <view class="date-text">{{item.dateText}}</view>
+    </view>
+    <view class="date-reminder">{{item.reminder}}</view>
+  </view>
+</view>

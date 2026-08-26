@@ -1,0 +1,168 @@
+.tasks-page {
+  min-height: 100vh;
+  padding: 28rpx;
+  box-sizing: border-box;
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 12rpx;
+  padding: 8rpx;
+  border-radius: 999rpx;
+  background: #ffe9ef;
+}
+
+.mode-tab {
+  min-height: 68rpx;
+  border-radius: 999rpx;
+  color: #7d6670;
+  font-size: 26rpx;
+  line-height: 68rpx;
+  text-align: center;
+}
+
+.mode-tab.active {
+  background: #ffffff;
+  color: #ff6f91;
+  font-weight: 700;
+}
+
+.section-title {
+  margin: 36rpx 4rpx 20rpx;
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #3f3035;
+}
+
+.empty,
+.task-card,
+.form-card {
+  padding: 30rpx;
+}
+
+.empty {
+  color: #7d6670;
+  font-size: 28rpx;
+  line-height: 1.55;
+}
+
+.task-card + .task-card {
+  margin-top: 18rpx;
+}
+
+.task-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.task-title {
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #3f3035;
+}
+
+.task-points {
+  flex: none;
+  color: #ff6f91;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.task-copy,
+.task-status,
+.bonus-copy {
+  margin-top: 14rpx;
+  color: #7d6670;
+  font-size: 26rpx;
+  line-height: 1.55;
+}
+
+.task-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14rpx;
+  margin-top: 22rpx;
+}
+
+.small-button {
+  margin: 0;
+  padding: 0 24rpx;
+  min-height: 60rpx;
+  border-radius: 999rpx;
+  background: #fff1f5;
+  color: #9c5164;
+  font-size: 26rpx;
+  line-height: 60rpx;
+}
+
+.small-button.primary {
+  background: #ff8fab;
+  color: #ffffff;
+}
+
+.field-label {
+  margin-top: 28rpx;
+  margin-bottom: 14rpx;
+  color: #3f3035;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.field-label:first-child {
+  margin-top: 0;
+}
+
+.role-row,
+.preset-row,
+.template-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.choice,
+.template-chip {
+  margin: 0;
+  padding: 0 22rpx;
+  min-height: 60rpx;
+  border-radius: 999rpx;
+  background: #fff1f5;
+  color: #7d6670;
+  font-size: 25rpx;
+  line-height: 60rpx;
+}
+
+.choice.active {
+  background: #ff8fab;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.text-input,
+.text-area {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 18rpx;
+  background: #fff7f8;
+  color: #3f3035;
+  font-size: 28rpx;
+}
+
+.text-input {
+  height: 82rpx;
+  padding: 0 22rpx;
+}
+
+.text-area {
+  min-height: 160rpx;
+  padding: 22rpx;
+  line-height: 1.5;
+}
+
+.submit-button {
+  margin-top: 34rpx;
+}

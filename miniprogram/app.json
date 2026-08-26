@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/Entry/index",
+    "pages/Today/index",
+    "pages/Tasks/index",
+    "pages/Rewards/index",
+    "pages/Us/index"
+  ],
+  "window": {
+    "backgroundColor": "#fff7f8",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffd6df",
+    "navigationBarTitleText": "我们的小世界",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#5c4b51",
+    "selectedColor": "#ff6f91",
+    "backgroundColor": "#fffafa",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/Today/index",
+        "text": "今日",
+        "iconPath": "images/TabBar/HomeIconGrey.jpg",
+        "selectedIconPath": "images/TabBar/HomeIconColor.jpg"
+      },
+      {
+        "pagePath": "pages/Tasks/index",
+        "text": "任务",
+        "iconPath": "images/TabBar/MissionIconGrey.jpg",
+        "selectedIconPath": "images/TabBar/MissionIconColor.jpg"
+      },
+      {
+        "pagePath": "pages/Rewards/index",
+        "text": "奖励",
+        "iconPath": "images/TabBar/MarketIconGrey.jpg",
+        "selectedIconPath": "images/TabBar/MarketIconColor.jpg"
+      },
+      {
+        "pagePath": "pages/Us/index",
+        "text": "我们",
+        "iconPath": "images/TabBar/AccountIconGrey.jpg",
+        "selectedIconPath": "images/TabBar/AccountIconColor.jpg"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "cloud": true,
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

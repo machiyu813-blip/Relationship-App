@@ -1,0 +1,69 @@
+/* Position is sampled in JS. A CSS tween would put the hit target at a different location. */
+.room-cat{transition:none;will-change:left,top,transform;z-index:4;overflow:visible}
+.room-cat-hitbox{position:absolute;left:50%;bottom:0;width:88rpx;height:88rpx;min-width:44px;min-height:44px;transform-origin:50% 100%;z-index:3;background:transparent}
+.cat-sprite-window{pointer-events:none}
+.cat-shadow{bottom:-5rpx;left:19%;width:62%;height:10rpx;background:#30271c48;filter:blur(3rpx);pointer-events:none}
+.cat-petted .cat-sprite-window{animation:room-cat-nuzzle 600ms ease-in-out alternate infinite}
+@keyframes room-cat-nuzzle{from{margin-left:-2rpx}to{margin-left:3rpx}}
+.cat-sleep .cat-sprite-window{animation:room-cat-sleep 2400ms ease-in-out alternate infinite}
+@keyframes room-cat-sleep{from{filter:brightness(1)}to{filter:brightness(.96)}}
+.room-still .cat-sprite-window,.room-still .cat-heart{animation:none}
+.room-foreground{position:absolute;overflow:hidden;z-index:5;pointer-events:none}
+.room-patch-art{position:absolute;width:750rpx;height:1000rpx;max-width:none}
+.room-cushion-holder{position:absolute;left:44%;top:75%;width:22%;height:8%;z-index:7;overflow:visible}
+.room-cushion-holder::after{content:'';position:absolute;left:50%;top:50%;width:var(--hotspot-min,44px);height:var(--hotspot-min,44px);transform:translate(-50%,-50%);background:transparent;z-index:4}
+.room-cushion{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:72% 78%;transition:transform 450ms cubic-bezier(.2,.65,.25,1);filter:drop-shadow(0 3rpx 3rpx #39291b44);pointer-events:none;z-index:2}
+.room-cushion.cushion-lifted{transform:translate(22%,-38%) rotate(-13deg)}
+.room-cushion-note{position:absolute;left:43%;top:39%;width:42rpx;height:29rpx;background:#fff0ce;color:#827560;font-size:13rpx;line-height:29rpx;text-align:center;transform:rotate(6deg);box-shadow:0 2rpx 4rpx #3c271740;z-index:1;pointer-events:none}
+.room-cushion-holder .hotspot-ring{position:absolute;left:47%;top:50%;z-index:3;pointer-events:none}
+.room-still .room-cushion{transition:none}
+.room-prop-patch{position:absolute;overflow:hidden;pointer-events:none;z-index:2;opacity:0}
+.prop-patch-cabinet.cabinet-open,.prop-patch-book.book-open,.prop-patch-pillow.pillow-lifted,.prop-patch-drawer-front.drawer-open{opacity:1}
+.prop-patch-pillow{clip-path:polygon(0 52%,3% 26%,29% 0,40% 0,84% 24%,100% 54%,71% 100%,0 57%)}
+.prop-patch-drawer-front{z-index:5;clip-path:polygon(0 36%,100% 0,100% 100%,0 100%)}
+.room-prop-cell{position:relative;width:100%;height:100%;overflow:hidden}
+.room-prop-atlas{position:absolute;width:300%;height:200%;max-width:none}
+.room-book-trigger{position:absolute;left:76%;top:46%;width:5%;height:6%;min-width:var(--hotspot-min,44px);min-height:var(--hotspot-min,44px);transform:translate(-50%,-50%);z-index:7;display:flex;align-items:center;justify-content:center}
+.room-frame-trigger{position:absolute;left:23%;top:25%;width:11%;height:11%;min-width:var(--hotspot-min,44px);min-height:var(--hotspot-min,44px);transform:translate(-50%,-50%);z-index:6;display:flex;align-items:center;justify-content:center}
+.room-cabinet-prop{position:absolute;left:16%;top:64.5%;width:8.7%;height:9.4%;z-index:7;perspective:700rpx}
+.room-cabinet-leaf{position:absolute;top:0;width:50%;height:100%;overflow:hidden;opacity:0;transition:transform 650ms cubic-bezier(.2,.65,.25,1);filter:drop-shadow(0 2rpx 2rpx #39281d33)}
+.cabinet-left{left:0;transform-origin:0 50%}.cabinet-right{left:50%;transform-origin:100% 50%}
+.room-cabinet-face{position:absolute;top:0;width:200%;height:100%;left:0}.cabinet-right .room-cabinet-face{left:-100%}
+.room-cabinet-prop.cabinet-open .room-cabinet-leaf{opacity:1}
+.room-cabinet-prop.cabinet-open .cabinet-left{transform:rotateY(-68deg)}
+.room-cabinet-prop.cabinet-open .cabinet-right{transform:rotateY(68deg)}
+/* Crop the measured solid bounds inside each 256px atlas cell, not its transparent padding. */
+.room-cabinet-prop .room-prop-atlas{width:537.06294%;height:250.98039%;left:-39.16084%!important;top:-17.15686%!important}
+.room-cabinet-prop::after,.room-drawer-prop::after{content:'';position:absolute;left:50%;top:50%;width:var(--hotspot-min,44px);height:var(--hotspot-min,44px);transform:translate(-50%,-50%)}
+.room-drawer-prop{position:absolute;left:41.5%;top:37.1%;width:11.2%;height:4.1%;z-index:4}
+.room-drawer-prop .room-prop-cell{transform-origin:50% 0;animation:room-drawer-pull 400ms ease-out}
+.room-drawer-prop .room-prop-atlas{width:335.37118%;height:330.32258%;left:-229.69432%!important;top:-198.06452%!important}
+@keyframes room-drawer-pull{from{opacity:0;transform:scaleY(.5)}to{opacity:1;transform:scaleY(1)}}
+.room-pillow{left:50%;top:35.8%;width:25%;height:6.1%;z-index:6;opacity:0}
+.room-pillow.pillow-lifted{opacity:1}
+.room-pillow .room-prop-atlas{width:320%;height:306.58683%;left:-4.16667%!important;top:-183.23353%!important}
+.pillow-note{left:61%;top:38.5%;z-index:3}
+.room-lamp-off .home-art,.room-lamp-off .room-prop-patch,.room-lamp-off .room-pillow,.room-lamp-off .room-drawer-prop{filter:brightness(.71) saturate(.85)}
+.room-lamp-off .cat-atlas{filter:brightness(.78)}
+.home-art,.room-prop-patch{transition:filter 700ms}
+.room-pillow{transition:transform 450ms,filter 700ms}
+.room-drawer-prop{transition:height 400ms,filter 700ms}
+.window-shade{z-index:8}
+.room-cushion-write{position:absolute;left:61%;top:82%;z-index:9;min-height:44px;display:flex;align-items:center;color:#655543;font-size:23rpx;text-shadow:0 1px 3px #fff9;white-space:nowrap}
+.room-curtain-left,.room-curtain-right{position:absolute;top:24%;height:16%;width:1.5%;z-index:2;pointer-events:none;background:repeating-linear-gradient(90deg,#716960,#b1a89b 5rpx,#82796f 10rpx);box-shadow:0 2rpx 4rpx #261f1940;opacity:0;transition:width 800ms,opacity 500ms;border-radius:0 0 5rpx 5rpx}
+.room-curtain-left{left:33%}.room-curtain-right{right:38%}
+.room-curtain-left.curtain-drawn,.room-curtain-right.curtain-drawn{width:13.5%;opacity:.94}
+.room-object-backdrop{position:fixed;inset:0;z-index:80;background:#231d16a6}
+.room-book-view,.room-frame-view{position:fixed;left:7%;right:7%;top:50%;transform:translateY(-50%);z-index:81;display:flex;flex-direction:column;align-items:center;gap:28rpx}
+.room-book-art{width:600rpx;height:431rpx;filter:drop-shadow(0 16rpx 20rpx #17110f66)}
+.room-book-art .room-prop-atlas{width:332.46753%;height:308.43373%;left:-114.28571%!important;top:-34.33735%!important}
+.room-book-art.book-page-open{height:345rpx}
+.room-book-art.book-page-open .room-prop-atlas{width:313.46939%;height:363.12057%;left:-211.42857%!important;top:-48.22695%!important}
+.room-frame-art{width:100%;height:58vh;max-height:680rpx;display:flex;align-items:center;justify-content:center}
+.room-frame-photo{width:100%;height:100%;border-radius:4rpx;box-shadow:0 8rpx 28rpx #15110d66}
+.room-frame-original{position:relative;width:300rpx;height:400rpx;overflow:hidden;border:12rpx solid #68452d;box-shadow:0 12rpx 28rpx #15110d66}
+.room-frame-source{position:absolute;width:3333.333rpx;height:4444.444rpx;left:-600rpx;top:-933.333rpx}
+.room-object-actions{display:flex;align-items:center;gap:20rpx;justify-content:center}
+.room-object-actions button{min-height:44px!important;width:auto!important;margin:0!important;padding:14rpx 30rpx;color:#574635;background:#fff8e9ed;border-radius:40rpx!important;font-size:25rpx!important}
+.room-still .room-cabinet-leaf,.room-still .room-drawer-prop,.room-still .room-curtain-left,.room-still .room-curtain-right,.room-still .home-art{transition:none}
+.room-still .room-drawer-prop .room-prop-cell{animation:none}

@@ -1,0 +1,33 @@
+<view class="us-page">
+  <view wx:if="{{error}}" bindtap="onShow">{{error}} · 重试</view>
+  <navigator class="expand-row" url="/pages/ReminderSettings/index">提醒设置 ›</navigator>
+  <navigator class="expand-row" url="/pages/Memories/index">打开我们的回忆与每周小报 ›</navigator>
+  <view class="us-hero"><image class="us-hero-art" src="/images/us-window-hero.jpg" mode="aspectFill"></image><view class="us-copy"><view>我们</view><view class="us-title">两扇窗，也在同一片天空下</view></view></view>
+  <view class="points-summary" wx:if="{{points.length > 0}}"><view class="point-card" wx:for="{{points}}" wx:key="role"><view>{{item.name}}</view><view class="point-value">{{item.availablePoints}} 分</view><view class="point-meta">待兑现 {{item.reservedPoints}} 分</view></view></view>
+  <navigator class="praise-entry" url="/pages/PraiseBook/index"><view><view class="praise-entry-title">我们的夸夸本</view><view class="praise-entry-copy">每一句夸赞，都可以翻回来读</view></view><text class="praise-entry-arrow">›</text></navigator>
+  <button wx:if="{{bound}}" class="us-action" bindtap="goBonus">今天夸夸 TA <text>＋</text></button>
+  <view wx:if="{{bound && wishCards.length}}" class="wish-section">
+    <view class="section-title">我们的愿望</view>
+    <view class="wish-copy">{{wishSeason.name}} · {{wishSeason.targetPoints}} 分</view>
+    <view class="wish-card" wx:for="{{wishCards}}" wx:key="role">
+      <view class="setting-line"><text>{{item.name}}</text><text class="wish-count">{{item.currentPoints}} 分</text></view>
+      <progress percent="{{item.progress}}" stroke-width="5" activeColor="#71836b" backgroundColor="#e5e8dd" />
+      <view class="wish-copy">{{item.remainingPoints > 0 ? '还差 ' + item.remainingPoints + ' 分' : '已经攒够这份心愿啦'}}</view>
+    </view>
+  </view>
+  <button wx:if="{{bound}}" class="us-action settings-toggle" bindtap="toggleRoomSettings" disabled="{{settingsSaving}}">小屋设置 <text>{{roomSettingsOpen ? '收起' : '›'}}</text></button>
+  <view wx:if="{{bound && roomSettingsOpen}}" class="room-settings">
+    <view class="setting-line"><view>小猫走动<view class="wish-copy">只调整这台设备的小屋动态</view></view><switch checked="{{roomMotion}}" bindchange="changeRoomMotion" color="#71836b" aria-label="小猫走动" /></view>
+    <view class="setting-line"><view>显示探索提示<view class="wish-copy">提示可以轻点的位置</view></view><switch checked="{{roomHints}}" bindchange="changeRoomHints" color="#71836b" aria-label="显示探索提示" /></view>
+    <view wx:if="{{settingsLoading}}" class="wish-copy">正在看小猫的名字…</view>
+    <block wx:else>
+      <label class="cat-name-label" for="cat-name">小猫的名字</label>
+      <view class="cat-name-row"><input id="cat-name" value="{{catNameDraft}}" maxlength="24" bindinput="editCatName" disabled="{{settingsSaving}}" placeholder="给小猫起个名字" /><button bindtap="saveCatName" loading="{{settingsSaving}}" disabled="{{settingsSaving}}">保存</button></view>
+    </block>
+    <view wx:if="{{roomSettingsError}}" class="settings-error">{{roomSettingsError}}</view>
+  </view>
+  <view class="section-title">最近动态</view><view class="history-row" wx:for="{{historyRows}}" wx:key="id"><view class="history-title">{{item.title}}</view><view class="history-reason">{{item.reason}}</view></view><view class="empty" wx:if="{{historyRows.length === 0}}">第一条积分变化会留在这里</view>
+  <view class="expand-row"><view>喜欢什么</view><view class="chip-row"><view class="chip" wx:for="{{preferences.likes}}" wx:key="*this">{{item}}</view></view></view>
+  <view class="expand-row"><view>点单时帮她避开</view><view class="chip-row"><view class="chip warning" wx:for="{{preferences.dislikes}}" wx:key="*this">{{item}}</view></view></view>
+  <view class="section-title">重要日子</view><view class="date-card" wx:for="{{specialDates}}" wx:key="name"><view><view class="date-name">{{item.name}}</view><view class="date-text">{{item.dateText}}</view></view><view class="date-reminder">{{item.reminder}}</view></view>
+</view>

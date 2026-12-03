@@ -1,0 +1,170 @@
+.us-page {
+  min-height: 100vh;
+  padding: 0 28rpx 48rpx;
+  box-sizing: border-box;
+  background: #f5f7ef;
+}
+
+.praise-entry { display: flex; align-items: center; justify-content: space-between; gap: 24rpx; margin-top: 28rpx; padding: 32rpx 28rpx; background: #fffaf0; border: 1rpx solid #ded9c7; border-radius: 20rpx; }
+.praise-entry-title { color: #52664f; font-size: 32rpx; font-weight: 600; }
+.praise-entry-copy { margin-top: 12rpx; color: #8b8978; font-size: 25rpx; }
+.praise-entry-arrow { color: #7e8a72; font-size: 42rpx; }
+.us-page .us-action { display: flex; align-items: center; justify-content: space-between; margin: 16rpx 0; padding: 24rpx 28rpx; background: #e9eddf; color: #4d6148; border-radius: 16rpx; text-align: left; font-size: 28rpx; line-height: 1.5; }
+.us-action::after, .cat-name-row button::after { border: 0; }
+.us-action text { color: #83917b; }
+.wish-card, .room-settings { margin-top: 16rpx; padding: 26rpx; background: #fffdf8; border: 1rpx solid #dce0d8; border-radius: 16rpx; }
+.wish-card progress { margin: 20rpx 0 14rpx; }
+.wish-copy { margin-top: 8rpx; color: #8a8d7f; font-size: 24rpx; font-weight: 400; line-height: 1.6; }
+.wish-count { color: #65775d; font-size: 26rpx; }
+.setting-line { display: flex; justify-content: space-between; align-items: center; gap: 24rpx; color: #434c40; font-size: 28rpx; }
+.room-settings .setting-line { margin-bottom: 28rpx; }
+.setting-line switch { flex: none; }
+.cat-name-label { display: block; color: #434c40; font-size: 27rpx; margin: 10rpx 0 16rpx; }
+.cat-name-row { display: flex; align-items: center; gap: 16rpx; }
+.cat-name-row input { flex: 1; min-width: 0; height: 84rpx; padding: 0 20rpx; background: #f2f3eb; border-radius: 12rpx; font-size: 28rpx; }
+.us-page .cat-name-row button { flex: none; margin: 0; padding: 18rpx 28rpx; background: #65775d; color: #fffdf8; border-radius: 12rpx; font-size: 26rpx; line-height: 1.8; }
+.settings-error { margin-top: 20rpx; color: #9c594b; font-size: 25rpx; line-height: 1.6; }
+
+.us-hero { height: 360rpx; margin: 0 -28rpx 30rpx; overflow: hidden; position: relative; }
+.us-hero-art { width: 100%; height: 100%; display: block; }
+.us-copy { position: absolute; left: 30rpx; bottom: 26rpx; color: #fffdf5; font-size: 24rpx; }
+.us-title { margin-top: 8rpx; font-size: 38rpx; font-weight: 800; }
+.points-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18rpx; }
+.expand-row { margin-top: 18rpx; padding: 24rpx; background: #fffdf8; border: 1rpx solid #dce0d8; border-radius: 14rpx; color: #3f4a44; font-size: 28rpx; font-weight: 700; }
+
+.hero {
+  padding: 38rpx;
+  background: #fffdf8;
+}
+
+.eyebrow {
+  color: #ff6f91;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 12rpx;
+  color: #3f3035;
+  font-size: 40rpx;
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.section-title {
+  margin: 40rpx 4rpx 18rpx;
+  color: #3f3035;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.points-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18rpx;
+}
+
+.point-card,
+.pref-card,
+.history-row,
+.date-card,
+.empty {
+  padding: 28rpx;
+}
+
+.point-name {
+  color: #7d6670;
+  font-size: 26rpx;
+}
+
+.point-value {
+  margin-top: 10rpx;
+  color: #ff6f91;
+  font-size: 42rpx;
+  font-weight: 800;
+}
+
+.point-meta {
+  margin-top: 8rpx;
+  color: #a4828e;
+  font-size: 22rpx;
+  line-height: 1.4;
+}
+
+.empty {
+  color: #7d6670;
+  font-size: 27rpx;
+  line-height: 1.55;
+}
+
+.history-row + .history-row,
+.date-card + .date-card {
+  margin-top: 16rpx;
+}
+
+.history-title {
+  color: #3f3035;
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.history-reason,
+.date-text {
+  margin-top: 8rpx;
+  color: #7d6670;
+  font-size: 25rpx;
+  line-height: 1.45;
+}
+
+.pref-label {
+  color: #3f3035;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.pref-label.second {
+  margin-top: 26rpx;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 14rpx;
+}
+
+.chip {
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #fff1f5;
+  color: #9c5164;
+  font-size: 24rpx;
+}
+
+.chip.warning {
+  background: #fff7f8;
+  color: #7d6670;
+}
+
+.date-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.date-name {
+  color: #3f3035;
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.date-reminder {
+  flex: none;
+  padding: 10rpx 16rpx;
+  border-radius: 999rpx;
+  background: #ffe9ef;
+  color: #ff6f91;
+  font-size: 23rpx;
+  font-weight: 700;
+}

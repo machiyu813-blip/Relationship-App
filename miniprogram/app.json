@@ -1,0 +1,66 @@
+{
+  "pages": [
+    "pages/Today/index",
+    "pages/Entry/index",
+    "pages/Tasks/index",
+    "pages/Together/index",
+    "pages/Compose/index",
+    "pages/ActivityDetail/index",
+    "pages/Memories/index",
+    "pages/ReminderSettings/index",
+    "pages/Rewards/index",
+    "pages/Us/index",
+    "pages/PraiseBook/index",
+    "pages/PraiseDetail/index"
+  ],
+  "subpackages": [
+    { "name": "homeScenes", "root": "homeScenes", "pages": ["index"] }
+  ],
+  "window": {
+    "backgroundColor": "#f6f2e9",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#f6f2e9",
+    "navigationBarTitleText": "我们的小世界",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#8b8276",
+    "selectedColor": "#537d79",
+    "backgroundColor": "#fffdf8",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/Today/index",
+        "text": "小屋",
+        "iconPath": "images/TabBar/HomeIconGrey.jpg",
+        "selectedIconPath": "images/TabBar/HomeIconColor.jpg"
+      },
+      {
+        "pagePath": "pages/Together/index",
+        "text": "一起",
+        "iconPath": "images/TabBar/MissionIconGrey.jpg",
+        "selectedIconPath": "images/TabBar/MissionIconColor.jpg"
+      },
+      {
+        "pagePath": "pages/Rewards/index",
+        "text": "菜单",
+        "iconPath": "images/TabBar/MarketIconGrey.jpg",
+        "selectedIconPath": "images/TabBar/MarketIconColor.jpg"
+      },
+      {
+        "pagePath": "pages/Us/index",
+        "text": "我们",
+        "iconPath": "images/TabBar/AccountIconGrey.jpg",
+        "selectedIconPath": "images/TabBar/AccountIconColor.jpg"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "cloud": true,
+  "permission": {
+    "scope.record": { "desc": "录下一小段声音，留给对方听" },
+    "scope.writePhotosAlbum": { "desc": "把合拍与本周小报保存到你的相册" }
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

@@ -1,0 +1,15 @@
+<view class="entry-page">
+  <view class="entry-card cp-card">
+    <view class="entry-mark">♡</view>
+    <view class="entry-title">我们的小世界</view>
+    <view class="entry-subtitle" wx:if="{{bound}}">欢迎回来，{{partnerName}}</view>
+    <view class="entry-subtitle" wx:elif="{{loading}}">正在确认你的身份...</view>
+    <view class="private-gate" wx:else>
+      <view class="private-title">这里是我们的私密小世界</view>
+      <view class="private-copy">我还没有认出你是谁。如果你是主人，把下面的身份码绑定上，就可以进来啦。</view>
+      <view class="openid-label">当前 OpenID</view>
+      <view class="openid-box">{{openId}}</view>
+    </view>
+    <button wx:if="{{bound}}" class="cp-primary-button enter-button" bindtap="enterHome">进入我们的小世界</button>
+  </view>
+</view>

@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "小马和鸭鸭的家",
+  "navigationBarBackgroundColor": "#b99377",
+  "backgroundColor": "#b99377",
+  "usingComponents": {
+    "room-art": "/homeScenes/components/room-art/index"
+  },
+  "componentPlaceholder": {
+    "room-art": "view"
+  }
+}

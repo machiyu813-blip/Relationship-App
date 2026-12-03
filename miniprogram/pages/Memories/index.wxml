@@ -1,0 +1,25 @@
+<view class="room">
+  <view class="heading">我们的回忆</view>
+  <view wx:if="{{loading}}">翻开回忆中…</view>
+  <view wx:elif="{{error}}" bindtap="retry">{{error}} · 点此重试</view>
+  <block wx:else>
+    <picker mode="date" value="{{weekLabel}}" bindchange="selectWeek">选择周刊 · {{weekLabel}} 起</picker>
+    <button class="primary" bindtap="exportPaper">生成这周的小报</button>
+    <view wx:if="{{!items.length}}" class="card">把喜欢的瞬间收入这里吧。</view>
+    <view
+      class="card"
+      wx:for="{{items}}"
+      wx:key="id"
+      data-type="memory"
+      data-id="{{item.id}}"
+      bindtap="detail"
+    >
+      {{item.title}}
+    </view>
+    <button wx:if="{{next}}" bindtap="more">更早的回忆</button>
+  </block>
+  <canvas
+    canvas-id="paper"
+    style="position: fixed; left: -400px; width: 320px; height: 500px"
+  />
+</view>

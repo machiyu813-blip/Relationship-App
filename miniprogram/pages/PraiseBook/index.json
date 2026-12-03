@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "夸夸本",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 180,
+  "backgroundColor": "#f7f3e9"
+}

@@ -1,0 +1,5 @@
+{
+  "triggers": [
+    {"name":"world-media-sweep","type":"timer","config":"0 */30 * * * * *"}
+  ]
+}

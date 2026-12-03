@@ -1,0 +1,1 @@
+<view class="entry"><text>熟悉的角落，都在小屋里。</text><button bindtap="goHome">回到小屋</button></view>

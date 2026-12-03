@@ -1,0 +1,12 @@
+{
+  "created": {
+    "templateId": "EXAMPLE_TEMPLATE_CREATED",
+    "version": "1",
+    "fields": { "thing10": "product", "name7": "contact", "time5": "time" }
+  },
+  "status": {
+    "templateId": "EXAMPLE_TEMPLATE_STATUS",
+    "version": "1",
+    "fields": { "thing17": "product", "phrase2": "status", "time20": "time" }
+  }
+}

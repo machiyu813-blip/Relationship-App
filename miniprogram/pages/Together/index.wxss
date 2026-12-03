@@ -1,0 +1,12 @@
+@import "../../styles/world.wxss";
+
+.invitation-grid { display: flex; gap: 22rpx; }
+.room .letter-entry { display: flex; align-items: center; justify-content: space-between; gap: 24rpx; margin: 24rpx 0 8rpx; padding: 28rpx; background: #f2eadd; text-align: left; color: #665d4f; font-size: 32rpx; border-radius: 18rpx; }
+.letter-entry .invitation-description { margin: 10rpx 0 0; }
+.room .invitation-card { flex: 1; min-width: 0; background: #fffdf7; text-align: left; margin: 16rpx 0; padding: 28rpx; border: 1rpx solid #e5decc; font-size: 31rpx; }
+.invitation-icon { color: #879375; font-size: 50rpx; margin-bottom: 16rpx; }
+.invitation-description { font-size: 24rpx; color: #99907b; line-height: 1.8; margin: 14rpx 0 24rpx; }
+.invitation-link { font-size: 25rpx; color: #6d825f; }
+.room .task-link { display: flex; justify-content: space-between; text-align: left; background: #e9eadc; }
+.room .activity-card { display: flex; justify-content: space-between; align-items: center; gap: 20rpx; white-space: normal; }
+.activity-card .small { color: #9b9b85; margin-bottom: 8rpx; }

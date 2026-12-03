@@ -1,0 +1,10 @@
+page { background: #f7f3e9; color: #4b493e; }
+.detail-page { padding: 38rpx 28rpx calc(64rpx + env(safe-area-inset-bottom)); }
+.letter-sheet { min-height: 700rpx; padding: 42rpx 34rpx 54rpx; border: 1rpx solid #e4dccb; border-radius: 20rpx; background: #fffdf6; box-shadow: 0 10rpx 34rpx rgba(79,65,42,.045); box-sizing: border-box; }
+.letter-date { color: #9a9586; font-size: 23rpx; }
+.letter-to { margin-top: 48rpx; color: #61755f; font-size: 31rpx; }
+.letter-words { display: block; margin-top: 32rpx; white-space: pre-wrap; word-break: break-word; font-size: 33rpx; line-height: 2.05; }
+.letter-from { margin-top: 64rpx; text-align: right; font-size: 30rpx; color: #61755f; }
+.letter-points { margin-top: 20rpx; text-align: right; font-size: 24rpx; color: #9a8870; }
+.state { padding: 60rpx 16rpx; text-align: center; color: #8c8979; font-size: 27rpx; line-height: 1.8; }
+.state button { width: 100%; margin-top: 24rpx; color: #61755f; background: #e9eddf; }

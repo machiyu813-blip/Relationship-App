@@ -1,0 +1,260 @@
+<view class="rewards-page">
+  <view wx:if="{{loading}}">正在读取…</view>
+  <button wx:elif="{{loadError}}" bindtap="loadRewards">暂时无法读取，点此重试</button>
+  <block wx:else>
+  <view class="reward-menu-hero">
+    <image class="hero-art" src="/images/rewards-menu-hero-horse-duck.jpg" mode="aspectFill"></image>
+    <view class="hero-copy">
+      <view class="title">鸭鸭的小菜单</view>
+      <view class="subtitle">想吃的、想喝的、想被照顾的，都可以慢慢挑。</view>
+    </view>
+  </view>
+
+  <button wx:if="{{menuRefreshError}}" class="save-favorite" bindtap="loadRewards">{{menuRefreshError}}</button>
+  <button wx:if="{{favoritesError}}" class="save-favorite" data-kind="favorites" bindtap="retryMenuExtra">{{favoritesError}}</button>
+  <button wx:if="{{lastOrderError}}" class="save-favorite" data-kind="lastOrder" bindtap="retryMenuExtra">{{lastOrderError}}</button>
+  <button wx:if="{{notificationsError}}" class="save-favorite" data-kind="notifications" bindtap="retryMenuExtra">{{notificationsError}}</button>
+
+  <view class="repeat-menu" wx:if="{{lastOrder || favorites.length}}">
+    <view class="repeat-heading">还想吃这一口</view>
+    <scroll-view class="repeat-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="repeat-card" wx:if="{{lastOrder}}">
+        <view class="repeat-main" bindtap="reuseOrder" data-last="{{true}}" aria-role="button" aria-label="照上次来，{{lastOrder.rewardName}}">
+          <view class="repeat-image">
+            <image wx:if="{{lastOrder.photo}}" class="menu-photo" src="{{lastOrder.photo.src}}" style="{{lastOrder.photo.style}}" mode="scaleToFill" lazy-load />
+            <image wx:else class="repeat-illustration" src="{{lastOrder.visualImage}}" mode="aspectFit" />
+          </view>
+          <view class="repeat-copy">
+            <view class="repeat-label">照上次来</view>
+            <view class="repeat-name">{{lastOrder.rewardName}}</view>
+            <view class="repeat-preferences">{{lastOrder.preferenceText || '点开再选这次的口味'}}</view>
+          </view>
+          <view class="repeat-arrow">›</view>
+        </view>
+      </view>
+      <view class="repeat-card" wx:for="{{favorites}}" wx:key="rewardKey">
+        <view class="repeat-main" data-key="{{item.rewardKey}}" bindtap="reuseOrder" aria-role="button" aria-label="常点，{{item.rewardName}}">
+          <view class="repeat-image">
+            <image wx:if="{{item.photo}}" class="menu-photo" src="{{item.photo.src}}" style="{{item.photo.style}}" mode="scaleToFill" lazy-load />
+            <image wx:else class="repeat-illustration" src="{{item.visualImage}}" mode="aspectFit" />
+          </view>
+          <view class="repeat-copy">
+            <view class="repeat-label">常点</view>
+            <view class="repeat-name">{{item.rewardName}}</view>
+            <view class="repeat-preferences">{{item.preferenceText || '已记住这份喜欢'}}</view>
+          </view>
+        </view>
+        <button class="repeat-remove" data-key="{{item.rewardKey}}" bindtap="removeFavorite" aria-label="移除常点，{{item.rewardName}}">×</button>
+      </view>
+    </scroll-view>
+  </view>
+  <view class="menu-shell" id="menu-catalog">
+    <view class="menu-navigation">
+    <scroll-view class="category-rail" scroll-x enhanced show-scrollbar="{{false}}">
+      <view
+        class="category-item tone-{{item.tone}} {{activeCategory === item.key ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="selectCategory"
+      >
+        <view class="category-name">{{item.name}}</view>
+      </view>
+    </scroll-view>
+      <view class="filter-row-wrap" wx:if="{{showFilters}}">
+        <scroll-view class="filter-row" scroll-x enhanced show-scrollbar="{{false}}">
+          <view
+            class="filter-chip {{activeFilter === item ? 'active' : ''}}"
+            wx:for="{{activeFilters}}"
+            wx:key="*this"
+            data-filter="{{item}}"
+            bindtap="selectFilter"
+          >{{item}}</view>
+        </scroll-view>
+      </view>
+    </view>
+    <view class="reward-content">
+        <view class="reward-grid">
+          <view class="reward-card tone-{{item.tone}}" wx:for="{{filteredRewards}}" wx:key="key">
+            <view class="reward-photo-frame {{item.photo ? '' : 'illustrated'}}" data-key="{{item.key}}" bindtap="openOrderForm" aria-role="button" aria-label="选择{{item.name}}">
+              <image wx:if="{{item.photo}}" class="menu-photo" src="{{item.photo.src}}" style="{{item.photo.style}}" mode="scaleToFill" lazy-load />
+              <block wx:else>
+                <image class="reward-image" wx:if="{{item.visualImage}}" src="{{item.visualImage}}" mode="aspectFit"></image>
+                <view class="reward-illustration {{item.visualClass}}" wx:else>
+                  <view class="visual-base"></view>
+                  <view class="visual-detail one"></view>
+                  <view class="visual-detail two"></view>
+                  <view class="visual-detail three"></view>
+                </view>
+              </block>
+            </view>
+            <view class="reward-card-body">
+              <view class="reward-info">
+                <view class="reward-name">{{item.name}}</view>
+                <view class="reward-price" wx:if="{{!item.isCare}}">{{item.pointsText}}</view>
+              </view>
+              <view class="care-hint" wx:if="{{item.isCare}}">{{item.hintText}}</view>
+              <view class="tag-row">
+                <view class="tag" wx:for="{{item.displayTags}}" wx:key="*this">{{item}}</view>
+              </view>
+              <view class="want-button reward-card-action" data-key="{{item.key}}" bindtap="openOrderForm">
+                {{item.actionText}}
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="empty menu-card" wx:if="{{!loading && filteredRewards.length === 0}}">这个分类暂时没有，换一个分类看看。</view>
+    </view>
+  </view>
+
+  <view class="pending-drawer {{pendingDrawerOpen ? 'open' : ''}}" wx:if="{{activePendingCount > 0}}">
+    <view class="pending-drawer-head" bindtap="togglePendingDrawer">
+      <view>
+        <view class="pending-title">待安排的小事 · {{activePendingCount}}</view>
+        <view class="pending-subtitle">{{activePendingCount === 0 ? '现在没有待安排的小事' : '点开看看小马要处理的安排'}}</view>
+      </view>
+      <view class="pending-chevron">{{pendingDrawerOpen ? '收起' : '展开'}}</view>
+    </view>
+    <view class="pending-drawer-body" wx:if="{{pendingDrawerOpen}}">
+      <view class="order-card" wx:for="{{pendingOrders}}" wx:key="_id" data-id="{{item._id}}" bindtap="openOrderDetail">
+        <view class="order-title">{{item.rewardName}}</view>
+        <view class="order-copy">{{item.metaText}}</view>
+        <view class="order-detail-link">查看详情与备注 ›</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="sheet-mask" wx:if="{{orderDetail || detailLoading}}" bindtap="closeOrderDetail"></view>
+  <view class="menu-note-sheet order-detail-sheet" wx:if="{{orderDetail || detailLoading}}">
+    <view class="sheet-handle"></view>
+    <view wx:if="{{!orderDetail}}" class="order-copy">正在读这份安排…</view>
+    <block wx:if="{{orderDetail}}">
+      <view class="sheet-head">
+        <view class="order-detail-heading">
+          <view class="sheet-kicker">{{orderDetail.statusText}}</view>
+          <view class="sheet-title">{{orderDetail.rewardName}}</view>
+        </view>
+        <view class="sheet-close" bindtap="closeOrderDetail">×</view>
+      </view>
+      <view class="order-summary">
+        <view>{{orderDetail.requesterName}}点的 · {{orderDetail.pointsText}}</view>
+        <view class="order-copy">下单时间 · {{orderDetail.createdAtText}}</view>
+        <view class="order-copy">{{partnerReadText}}</view>
+      </view>
+      <view class="order-note-row" wx:for="{{orderDetail.preferenceRows}}" wx:key="key">
+        <view class="order-note-label">{{item.label}}</view>
+        <text class="order-note-value" selectable>{{item.value}}</text>
+      </view>
+      <view class="order-copy" wx:if="{{orderDetail.preferenceRows.length === 0}}">这次没有填写额外备注。</view>
+      <view class="withdrawal-note" wx:if="{{orderDetail.active}}">
+        <view>{{orderDetail.withdrawalText}}</view>
+        <view class="order-copy">下单后 30 分钟内，仅下单人可撤销。{{orderDetail.orderKind === 'care' ? '照顾单不涉及积分。' : '撤销后，待兑现积分会退回。'}}</view>
+      </view>
+      <view class="order-note-row" wx:if="{{orderDetail.closeReason || orderDetail.cancelReason}}">
+        <view class="order-note-label">{{orderDetail.status === 'unable' ? '这次无法安排的原因' : '撤销原因'}}</view>
+        <text class="order-note-value" selectable>{{orderDetail.closeReason || orderDetail.cancelReason}}</text>
+      </view>
+      <view class="order-detail-actions {{orderActionBusy || detailLoading ? 'busy' : ''}}">
+        <view wx:if="{{orderDetail.canAccept}}" class="submit-button" data-id="{{orderDetail._id}}" bindtap="acceptOrder">接下这份安排</view>
+        <view wx:if="{{orderDetail.canComplete}}" class="submit-button" data-id="{{orderDetail._id}}" bindtap="completeOrder">标记完成</view>
+        <view wx:if="{{orderDetail.canCancel}}" class="order-secondary-button" data-id="{{orderDetail._id}}" bindtap="cancelOrder">撤销这份安排</view>
+        <view wx:if="{{orderDetail.canUnable && !unableFormOpen}}" class="order-secondary-button" bindtap="showUnableForm">这次无法安排</view>
+        <view wx:if="{{orderDetail.canUnable && unableFormOpen}}" class="unable-form">
+          <view class="field-label">这次为什么无法安排</view>
+          <textarea class="text-area" maxlength="300" value="{{unableReason}}" bindinput="inputUnableReason" placeholder="把原因告诉鸭鸭，下次再好好安排。" />
+          <view class="order-copy">{{orderDetail.orderKind === 'care' ? '记下原因后，这份照顾单会关闭。' : '记下原因后，待兑现积分会退回。'}}</view>
+          <view class="order-secondary-button" bindtap="unableOrder">记下原因并关闭</view>
+        </view>
+      </view>
+      <view class="order-copy" wx:if="{{orderActionBusy}}">正在保存这份安排…</view>
+    </block>
+  </view>
+
+  <view class="sheet-mask" wx:if="{{orderingReward}}" bindtap="closeOrderForm"></view>
+  <view class="menu-note-sheet" wx:if="{{orderingReward}}">
+    <view class="sheet-handle"></view>
+    <view class="sheet-head">
+      <view class="sheet-photo" wx:if="{{orderingReward.photo}}">
+        <image class="menu-photo" src="{{orderingReward.photo.src}}" style="{{orderingReward.photo.style}}" mode="scaleToFill" />
+      </view>
+      <view>
+        <view class="sheet-kicker">{{orderingReward.isCare ? '记下这份照顾' : '填写订单备注'}}</view>
+        <view class="sheet-title">{{orderingReward.name}}</view>
+      </view>
+      <view class="sheet-price" wx:if="{{!orderingReward.isCare}}">{{orderingReward.pointsText}}</view>
+      <view class="sheet-close" bindtap="closeOrderForm">×</view>
+    </view>
+    <view class="care-hint sheet-hint" wx:if="{{orderingReward.isCare}}">现在最想怎么被照顾，鸭鸭可以慢慢写。</view>
+
+    <view class="field-label">想要什么</view>
+    <input class="text-input" value="{{orderPreferences.itemDetail}}" data-field="itemDetail" bindinput="inputPreference" />
+
+    <view class="field-label">店名或品牌</view>
+    <input class="text-input" placeholder="可以不填" value="{{orderPreferences.store}}" data-field="store" bindinput="inputPreference" />
+
+    <view class="note-option-card" wx:if="{{orderingReward.showDrinkFields}}">
+      <view class="note-option-visual">🧋</view>
+      <view class="note-option-body">
+        <view class="field-label compact">饮品口味备注</view>
+        <view class="preference-row" wx:for="{{drinkPreferenceGroups}}" wx:key="field">
+          <view class="preference-label">{{item.label}}</view>
+          <view class="preference-chip-row">
+            <view
+              class="preference-chip {{orderPreferences[item.field] === option ? 'active' : ''}}"
+              wx:for="{{item.options}}"
+              wx:for-item="option"
+              wx:key="*this"
+              data-field="{{item.field}}"
+              data-value="{{option}}"
+              bindtap="selectPreferenceChip"
+            >{{option}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="note-option-card" wx:if="{{orderingReward.showMealFields}}">
+      <view class="note-option-visual">🍜</view>
+      <view class="note-option-body">
+        <view class="field-label compact">正餐口味备注</view>
+        <view class="preference-row" wx:for="{{mealPreferenceGroups}}" wx:key="field">
+          <view class="preference-label">{{item.label}}</view>
+          <view class="preference-chip-row">
+            <view
+              class="preference-chip {{orderPreferences[item.field] === option ? 'active' : ''}}"
+              wx:for="{{item.options}}"
+              wx:for-item="option"
+              wx:key="*this"
+              data-field="{{item.field}}"
+              data-value="{{option}}"
+              bindtap="selectPreferenceChip"
+            >{{option}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="field-label">希望什么时候</view>
+    <view class="window-row">
+      <view
+        class="window-chip {{orderPreferences.deliveryWindow === item ? 'active' : ''}}"
+        wx:for="{{deliveryWindows}}"
+        wx:key="*this"
+        data-value="{{item}}"
+        bindtap="selectDeliveryWindow"
+      >{{item}}</view>
+    </view>
+
+    <view class="field-label">{{orderingReward.isCare ? '现在最想怎么被照顾' : '备注'}}</view>
+    <textarea class="text-area" placeholder="想对小马说点什么..." value="{{orderPreferences.notes}}" data-field="notes" bindinput="inputPreference" />
+
+    <checkbox-group bindchange="toggleOrderNotification"><label><checkbox value="status" checked="{{notifyOrder}}" disabled="{{!notificationReady && !notifyOrder}}"/>接收这次安排的结果提醒</label></checkbox-group>
+    <view wx:if="{{notificationsLoading}}" class="order-copy">提醒设置读取中，也可以先不勾选直接下单。</view>
+    <button wx:elif="{{notificationsError}}" class="save-favorite" data-kind="notifications" bindtap="retryMenuExtra">{{notificationsError}}</button>
+    <view wx:elif="{{!notificationReady}}" class="order-copy">消息提醒暂未开启，仍可以直接下单。</view>
+    <button class="save-favorite" bindtap="saveFavorite">保存这份常点和口味</button>
+    <view class="submit-button" bindtap="submitOrder">{{submittingOrder ? '正在提交…' : orderingReward.submitText}}</view>
+  </view>
+  </block>
+</view>

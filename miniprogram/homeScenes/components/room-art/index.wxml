@@ -1,0 +1,1 @@
+<image wx:if="{{imageSrc}}" class="room-art-image" src="{{imageSrc}}" mode="{{mode}}" bindload="loaded" binderror="failed" />

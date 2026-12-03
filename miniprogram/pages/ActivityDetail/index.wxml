@@ -1,0 +1,149 @@
+<view class="room">
+  <view wx:if="{{loading}}">正在打开…</view>
+  <view class="error" wx:if="{{error}}">
+    {{error}}
+    <button bindtap="retry">重新读取</button>
+  </view>
+  <block wx:if="{{order}}">
+    <view class="heading">{{order.rewardName}}</view>
+    <view class="small">{{order.requesterName}}的安排 · {{order.statusText}}</view>
+    <view class="card">
+      <view>{{order.pointText}}</view>
+      <view wx:for="{{order.preferenceRows}}" wx:key="label" class="order-field"><text class="small">{{item.label}}</text><text>{{item.value}}</text></view>
+      <view wx:if="{{order.unableReason || order.closeReason}}">说明：{{order.unableReason || order.closeReason}}</view>
+    </view>
+    <view class="small" wx:if="{{order.canCancel}}">{{order.withdrawalText}}</view>
+    <view class="small" wx:if="{{notificationText}}">{{notificationText}}</view>
+    <view class="small" wx:if="{{readText}}">{{readText}}</view>
+    <button wx:if="{{order.canAccept}}" bindtap="actOrder" data-action="accept" disabled="{{busy}}">接下这份安排</button>
+    <button wx:if="{{order.canComplete}}" bindtap="actOrder" data-action="complete" disabled="{{busy}}">已经安排好了</button>
+    <button wx:if="{{order.canCancel}}" bindtap="actOrder" data-action="cancel" disabled="{{busy}}">这次先撤销</button>
+    <block wx:if="{{order.canUnable}}"><textarea placeholder="说明这次无法安排的原因" value="{{unableReason}}" bindinput="inputUnableReason"/><button bindtap="actOrder" data-action="unable" disabled="{{busy}}">记下原因并退回积分</button></block>
+  </block>
+  <block wx:if="{{item}}">
+    <view class="heading">{{item.title||item.theme}}</view>
+    <view class="small">{{item.subtitle||item.statusText}}</view>
+    <view wx:if="{{item.locked}}" class="card">还没到揭晓的时候</view>
+    <view wx:if="{{item.text}}" class="card letter-content">{{item.text}}</view>
+    <image
+      wx:if="{{item.mediaKind==='image' && photos.length}}"
+      class="photo"
+      mode="aspectFit"
+      src="{{photos[0]}}"
+    />
+    <button wx:if="{{item.mediaId && item.mediaKind!=='image'}}" bindtap="play">
+      播放语音
+    </button>
+    <button wx:if="{{item.canEdit && item.type==='letter'}}" bindtap="edit">
+      编辑草稿
+    </button>
+    <view
+      wx:if="{{item.source}}"
+      class="card"
+      bindtap="detail"
+      data-type="{{item.sourceType}}"
+      data-id="{{item.sourceId}}"
+    >
+      查看原来的瞬间 ›
+    </view>
+    <block wx:if="{{item.canRead && item.type==='photo'}}">
+      <view class="detail-photo-pair">
+        <view wx:for="{{item.photoRows}}" wx:for-item="frame" wx:key="role" class="detail-photo-card">
+          <image wx:if="{{frame.path}}" src="{{frame.path}}" class="detail-photo" mode="aspectFill"/>
+          <view wx:else class="detail-photo sealed-frame"><text class="sealed-heart">♡</text><text>{{frame.submitted?'已收好，等你一起揭晓':'还在等这张照片'}}</text></view>
+          <view class="photo-owner">{{frame.name}}</view>
+        </view>
+      </view>
+      <view class="small" wx:if="{{!item.revealed}}">两个人都放好照片后，会一起打开。</view>
+      <canvas
+        canvas-id="duet"
+        style="position: fixed; left: -400px; width: 320px; height: 300px"
+      />
+      <button wx:if="{{item.revealed}}" class="primary" bindtap="exportPhoto">
+        生成双人合照
+      </button>
+      <button
+        wx:if="{{!item.revealed}}"
+        class="primary"
+        bindtap="act"
+        data-action="contributePhoto"
+      >
+        {{item.submitted?'替换我的照片':'提交照片'}}
+      </button>
+      <button
+        wx:if="{{item.submitted}}"
+        class="quiet-action"
+        bindtap="act"
+        data-action="withdrawPhoto"
+      >
+        撤回我的照片
+      </button>
+    </block>
+    <block wx:if="{{item.canRead && item.type==='decision'}}">
+      <checkbox-group bindchange="choices">
+        <label
+          class="card decision-choice"
+          style="display: block"
+          wx:for="{{item.optionRows}}"
+          wx:for-item="option"
+          wx:key="index"
+        >
+          <checkbox
+            value="{{option.index}}"
+            checked="{{option.checked}}"
+            disabled="{{item.answered}}"
+            color="#5b735b"
+          />
+          {{option.label}}
+        </label>
+      </checkbox-group>
+      <button
+        wx:if="{{!item.answered}}"
+        class="primary"
+        bindtap="act"
+        data-action="answerDecision"
+      >
+        确定我的选择
+      </button>
+      <button wx:if="{{item.revealed}}" bindtap="again">
+        用这些选项再来一轮
+      </button>
+      <view wx:if="{{item.revealed}}" class="decision-result">
+        {{item.noMatch?'这次没有共同选项':item.options[item.resultIndex]}}
+      </view>
+    </block>
+    <button
+      wx:if="{{item.canRetract && item.type==='letter'}}"
+      class="quiet-action"
+      bindtap="act"
+      data-action="withdrawLetter"
+    >
+      撤回信件
+    </button>
+    <button
+      wx:if="{{item.canCancel}}"
+      class="quiet-action"
+      bindtap="act"
+      data-action="cancelActivity"
+    >
+      取消活动
+    </button>
+    <block wx:if="{{item.canRead && !item.locked}}">
+      <view class="reply-heading">留一句回应</view>
+      <view class="card reply-card" wx:for="{{item.replies}}" wx:key="id">
+        <view class="small">{{item.authorRole==='me'?'小马':'鸭鸭'}}</view><view>{{item.text||item.reaction}}</view>
+      </view>
+      <input value="{{reply}}" placeholder="回一句…" bindinput="field" />
+      <button class="primary" data-action="replyActivity" bindtap="act" disabled="{{busy || !reply}}">发送回复</button>
+      <button
+        wx:if="{{(item.type!=='memory' && item.status!=='pending' && item.status!=='draft' && !item.noMatch) || (item.type==='memory' && item.sourceType==='decision' && item.status!=='completed')}}"
+        bindtap="act"
+        data-action="{{item.type==='memory'?'completeMemory':'saveMemory'}}"
+      >
+        {{item.type==='memory'?'标记一起做过':item.type==='decision'?'收藏为共同愿望':'收入回忆'}}
+      </button>
+    </block>
+    <button class="quiet-action" data-action="hideActivity" bindtap="act">从我的列表隐藏</button>
+    <button wx:if="{{item.status==='sent' || item.status==='pending' || item.status==='revealed'}}" open-type="share">在微信里叫对方来看看</button>
+  </block>
+</view>

@@ -1,0 +1,28 @@
+<view class="settings-page">
+  <view class="eyebrow">给彼此留一点安心</view>
+  <view class="title">有消息时，提醒我</view>
+  <view class="intro">没空打开小屋时，也不错过重要的安排。</view>
+  <view class="card" wx:if="{{loading}}">正在读取提醒偏好…</view>
+  <view class="error" wx:if="{{error}}">{{error}}<button size="mini" bindtap="retry">重新读取</button></view>
+  <block wx:if="{{!loading}}">
+    <view class="card">
+      <view class="label">点餐与安排</view>
+      <view class="note" wx:if="{{!enabled}}">订阅提醒正在准备。现在可以先保存偏好，所有安排仍会保存在小程序里。</view>
+      <view class="row"><text>接收订单提醒</text><switch color="#648a7b" checked="{{settings.orders}}" data-key="orders" bindchange="toggle"/></view>
+      <button wx:if="{{role==='me'}}" disabled="{{!enabled || busy}}" data-kind="created" bindtap="subscribe">接收新的点餐请求</button>
+      <button disabled="{{!enabled || busy}}" data-kind="status" bindtap="subscribe">接收安排结果</button>
+      <view class="note">微信订阅是一次次授权的，不代表永久开启。接单进度可在小屋查看；完成或无法安排时，优先提醒。</view>
+      <view class="feedback" wx:if="{{feedback}}">{{feedback}}</view>
+    </view>
+    <view class="card">
+      <view class="row"><text>夜间安静一点</text><switch color="#648a7b" checked="{{settings.quietEnabled}}" data-key="quietEnabled" bindchange="toggle"/></view>
+      <view class="row" wx:if="{{settings.quietEnabled}}">
+        <picker mode="time" data-key="quietStart" bindchange="time">{{settings.quietStart}}:00 开始</picker>
+        <text>—</text><picker mode="time" data-key="quietEnd" bindchange="time">{{settings.quietEnd}}:00 结束</picker>
+      </view>
+      <view class="note">时间按中国时间计算。安静时段内的提醒会稍后处理，过期的消息不会集中补发。</view>
+    </view>
+    <button class="primary" loading="{{busy}}" disabled="{{busy}}" bindtap="save">保存偏好</button>
+    <view class="footnote">便签、定时信、合拍和共同选择会在小屋显示未读。我们不会把聊天内容混进订单通知。</view>
+  </block>
+</view>

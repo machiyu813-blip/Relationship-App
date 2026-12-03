@@ -1,0 +1,112 @@
+<page-meta page-style="{{homePanel?'overflow:hidden':''}}" />
+<view class="today-page scene-{{roomSceneId}}">
+  <view class="home-stage" style="height:{{homeSceneHeight}}px">
+    <view class="home-scene {{roomMotion?'':'room-still'}} {{roomSceneId==='bedroom'&&!roomLampOn?'room-lamp-off':''}}" style="top:{{homeSceneOffset}}px;transform:scale({{homeSceneScale||1}});--hotspot-min:{{44/(homeSceneScale||1)}}px">
+      <block wx:if="{{roomAssetsRequested && roomBound}}">
+        <view class="home-art"><room-art src="{{roomImage}}" mode="aspectFit" request-id="{{roomAssetAttempt}}" bindload="roomImageLoaded" binderror="roomImageError" /></view>
+        <block wx:if="{{roomAssetsReady}}">
+        <view wx:for="{{roomPropPatches}}" wx:key="id" class="room-prop-patch prop-patch-{{item.id}} {{roomCabinetOpen?'cabinet-open':''}} {{roomBookOpen?'book-open':''}} {{roomObject==='bedroom-pillow'?'pillow-lifted':''}} {{roomDrawerOpen?'drawer-open':''}}" style="{{item.patchStyle}}"><view class="room-patch-art" style="{{item.imageStyle}}"><room-art src="{{item.image}}" mode="scaleToFill"/></view></view>
+        <view wx:if="{{roomSceneId==='window'}}" class="window-shade {{roomCurtainOpen?'':'shade-closed'}}"></view>
+        <block wx:if="{{roomSceneId==='window'}}"><view class="room-curtain-left {{roomCurtainOpen?'':'curtain-drawn'}}"></view><view class="room-curtain-right {{roomCurtainOpen?'':'curtain-drawn'}}"></view></block>
+        <view wx:if="{{roomSceneId==='bedroom'}}" class="room-lamp-glow {{roomLampOn?'lamp-on':''}}"></view>
+        <block wx:if="{{roomSceneId==='bedroom'}}"><view wx:if="{{roomPillowNote}}" class="pillow-note">给你</view><view class="room-pillow {{roomObject==='bedroom-pillow'?'pillow-lifted':''}}"><view class="room-prop-cell"><view class="room-prop-atlas" style="left:0;top:-100%"><room-art src="props-atlas" mode="scaleToFill"/></view></view></view></block>
+        <block wx:for="{{roomSpots}}" wx:key="id"><view wx:if="{{item.id!=='window-chair' && item.id!=='bedroom-drawer'}}" class="room-hotspot {{roomHints?'show-hint':''}} {{roomObject===item.id?'spot-active':''}}" style="left:{{item.x}}%;top:{{item.y}}%" data-location="{{item.id}}" bindtap="touchRoomObject" aria-role="button" aria-label="{{'看看'+item.name}}"><view class="hotspot-ring"><text>＋</text></view></view></block>
+        <view wx:if="{{roomSceneId==='window'}}" class="room-cabinet-prop {{roomCabinetOpen?'cabinet-open':''}} {{roomHints?'show-hint':''}}" bindtap="toggleRoomCabinet" aria-role="button" aria-label="{{roomCabinetOpen?'合上柜门':'打开柜门'}}"><view class="room-cabinet-leaf cabinet-left"><view class="room-cabinet-face"><view class="room-prop-cell"><view class="room-prop-atlas" style="left:0;top:0"><room-art src="props-atlas" mode="scaleToFill"/></view></view></view></view><view class="room-cabinet-leaf cabinet-right"><view class="room-cabinet-face"><view class="room-prop-cell"><view class="room-prop-atlas" style="left:0;top:0"><room-art src="props-atlas" mode="scaleToFill"/></view></view></view></view><view class="hotspot-ring"><text>＋</text></view></view>
+        <view wx:if="{{roomSceneId==='bedroom'}}" class="room-drawer-prop {{roomDrawerOpen?'drawer-open':''}} {{roomHints?'show-hint':''}}" bindtap="toggleRoomDrawer" aria-role="button" aria-label="{{roomDrawerOpen?'合上床头柜抽屉':'打开床头柜抽屉'}}"><view wx:if="{{roomDrawerOpen}}" class="room-prop-cell"><view class="room-prop-atlas" style="left:-200%;top:-100%"><room-art src="props-atlas" mode="scaleToFill"/></view></view><view class="hotspot-ring"><text>＋</text></view></view>
+        <view wx:if="{{roomSceneId==='window'}}" class="room-cushion-holder {{roomHints?'show-hint':''}}" data-location="window-chair" bindtap="touchRoomObject" aria-role="button" aria-label="掀起小靠垫，看看有没有纸条"><view wx:if="{{roomCushionNote}}" class="room-cushion-note">给你</view><view class="room-cushion {{roomCushionLifted?'cushion-lifted':''}}"><room-art src="pillow" mode="aspectFit"/></view><view class="hotspot-ring cushion-hint"><text>＋</text></view></view>
+        <view wx:if="{{roomSceneId==='window' && roomCushionLifted && !roomCushionNote}}" class="room-cushion-write" catchtap="writeAtCushion" aria-role="button">藏张纸条</view>
+        <view wx:if="{{roomSceneId==='window'}}" class="room-furniture-link {{roomHints?'show-hint':''}}" style="left:8%;top:70%;width:15%;height:49%" data-page="Rewards" bindtap="goRoom" aria-role="button" aria-label="打开冰箱，去菜单看看"><view class="hotspot-ring"><text>＋</text></view></view>
+        <view wx:if="{{roomSceneId==='window'}}" class="room-scene-link {{roomHints?'show-hint':''}}" style="left:20.5%;top:53%;width:10%;height:24%" data-scene="entry" bindtap="switchRoom" aria-role="button" aria-label="走到展示柜前"><view class="hotspot-ring"><text>›</text></view></view>
+        <view wx:if="{{roomSceneId==='window'}}" class="room-scene-link {{roomHints?'show-hint':''}}" style="left:90%;top:48%;width:11%;height:35%" data-scene="bedroom" bindtap="switchRoom" aria-role="button" aria-label="推门去卧室"><view class="hotspot-ring"><text>›</text></view></view>
+        <view wx:if="{{roomSceneId==='entry'}}" class="room-scene-link {{roomHints?'show-hint':''}}" style="left:63%;top:43%;width:16%;height:40%" data-scene="window" bindtap="switchRoom" aria-role="button" aria-label="回到客厅"><view class="hotspot-ring"><text>›</text></view></view>
+        <view wx:if="{{roomSceneId==='bedroom'}}" class="room-scene-link {{roomHints?'show-hint':''}}" style="left:94%;top:80%;width:12%;height:28%" data-scene="window" bindtap="switchRoom" aria-role="button" aria-label="回到客厅"><view class="hotspot-ring"><text>›</text></view></view>
+        <view wx:if="{{roomSceneId==='window'}}" class="room-book-trigger {{roomHints?'show-hint':''}}" bindtap="toggleRoomBook" aria-role="button" aria-label="抽出一本书"><view class="hotspot-ring"><text>＋</text></view></view>
+        <view wx:if="{{roomSceneId==='entry'}}" class="room-frame-trigger {{roomHints?'show-hint':''}}" bindtap="openRoomFrame" aria-role="button" aria-label="拿起相框看看"><view class="hotspot-ring"><text>＋</text></view></view>
+        <view wx:if="{{roomSceneId==='window'}}" class="room-hotspot curtain-touch {{roomHints?'show-hint':''}}" bindtap="toggleRoomCurtain" aria-role="button" aria-label="调整窗帘"><view class="hotspot-ring"><text>◐</text></view></view>
+        <view wx:if="{{roomSceneId==='bedroom'}}" class="room-hotspot lamp-touch {{roomHints?'show-hint':''}}" bindtap="toggleRoomLamp" aria-role="button" aria-label="开关床头灯"><view class="hotspot-ring"><text>☼</text></view></view>
+        <view class="room-cat cat-{{roomCatPose}} {{roomCatWalking?'cat-walking':''}} {{roomCatPetted?'cat-petted':''}}" style="left:{{roomCatX}}%;top:{{roomCatY}}%;transform:translate(-50%,-100%) scale({{roomCatScale}})" bindtap="pet" aria-role="button" aria-label="{{'摸摸'+(space.catName||'小猫')}}">
+          <view class="cat-shadow" style="left:{{roomCatShadowLeft}}%;width:{{roomCatShadowWidth}}%"></view><view class="cat-sprite-window" style="top:{{roomCatFootOffset}}rpx;transform:scaleX({{roomCatFacing}})"><view class="cat-atlas" style="left:{{roomCatFrameX}}rpx;top:{{roomCatFrameY}}rpx"><room-art src="cat-atlas" mode="scaleToFill"/></view></view>
+          <view class="room-cat-hitbox" style="transform:translateX(-50%) scale({{1/(roomCatScale*(homeSceneScale||1))}})"></view>
+          <view wx:if="{{roomCatPetted}}" class="cat-heart">♡</view>
+        </view>
+        <view wx:for="{{roomForeground}}" wx:key="id" class="room-foreground" style="{{item.patchStyle}}"><view class="room-patch-art" style="{{item.imageStyle}}"><room-art src="{{roomImage}}" mode="scaleToFill"/></view></view>
+        <view wx:if="{{roomFeedback && roomHints}}" class="room-feedback">{{roomFeedback}}</view>
+        </block>
+      </block>
+      <view wx:if="{{!roomAssetsReady || !roomBound}}" class="room-scene-placeholder"><view class="placeholder-home">⌂</view><view>{{roomAssetError || (roomAssetsLoading?'正在打开熟悉的角落…':'小猫在等你回家')}}</view><button wx:if="{{roomAssetError}}" bindtap="loadRoomAssets" class="room-secondary">重新加载小屋</button><view class="placeholder-help">写信、菜单和下面的入口都可以照常使用。</view></view>
+
+    </view>
+    <view class="home-edge-shade"></view>
+    <button wx:if="{{roomBound && roomSceneId!=='window'}}" class="home-return" data-scene="window" bindtap="switchRoom">‹ 回客厅</button>
+    <view class="home-message-float">
+      <button wx:if="{{error}}" class="home-outside-error" bindtap="retry">小屋暂时没连上<text>点这里重试 ›</text></button>
+      <view wx:elif="{{!roomBound}}" class="home-await">{{loading?'正在打开今天的小屋…':'正在确认小屋钥匙…'}}</view>
+      <button wx:else class="home-message" bindtap="openHomeInbox" aria-label="{{homeHasUnread?'查看未读心意和待办':'查看消息与待办'}}">
+        <view class="home-message-copy"><view class="home-message-title"><text wx:if="{{homeHasUnread}}" class="message-dot"></text>{{homeMessageTitle||'回家啦'}}</view><view class="home-message-subtitle">{{homeMessageSubtitle||'查看消息与待办'}}<text> ›</text></view></view>
+      </button>
+    </view>
+  </view>
+  <block wx:if="{{homePanel}}">
+    <view class="home-panel-backdrop" bindtap="closeHomePanel"></view>
+    <view class="home-panel" aria-role="dialog" aria-label="{{homePanel==='inbox'?'消息与待办':'家里的纸条'}}">
+      <view class="home-panel-handle"></view>
+      <view class="home-panel-header"><view class="home-panel-heading">{{homePanel==='inbox'?'留给你的小事':'家里的纸条'}}</view><button class="home-panel-close" bindtap="closeHomePanel" aria-label="收起面板">×</button></view>
+      <scroll-view class="home-panel-scroll" scroll-y enhanced show-scrollbar="{{false}}" scroll-into-view="{{homePanelAnchor}}" scroll-with-animation="{{roomMotion}}">
+        <view class="home-panel-content">
+          <view wx:if="{{loading}}" class="compact-note">正在打开今天的小屋…</view>
+          <view wx:if="{{error}}" class="compact-note error" bindtap="retry">小屋暂时没连上 · 点这里重试</view>
+          <view wx:if="{{roomError}}" class="room-inline-error">{{roomError}}</view>
+          <view wx:if="{{roomReader}}" class="room-reader" id="home-room-reader"><view class="reader-heading"><text>{{roomReader.authorName}}留下的纸条</text><button bindtap="closeRoomReader" class="reader-close" aria-label="收起纸条">×</button></view><view class="reader-place">{{roomReader.locationName}} · {{roomReader.dateLabel}}</view><text class="reader-text" selectable>{{roomReader.text}}</text><view class="reader-kept">留在记录里，以后也能再看。</view></view>
+          <block wx:if="{{homePanel==='inbox'}}">
+            <block wx:if="{{!loading && !error}}">
+      <view class="section-title">{{priority && priority.type==='memory'?'翻到一个好瞬间':'留给你的小事'}}</view>
+      <view wx:if="{{priority}}" class="note-card priority-card" bindtap="detail" data-type="{{priority.type}}" data-id="{{priority.id}}">
+        <view class="small-label">{{priority.type==='letter'?'一封心意':priority.type==='photo'?'同一刻，不同的天空':priority.type==='decision'?'一起拿个主意':'我们收藏的回忆'}}</view>
+        <view class="priority-title">{{priority.title}}</view><view class="priority-copy">{{priority.subtitle||'有空时，点开看看吧'}} <text>↗</text></view>
+      </view>
+      <view wx:else class="compact-note">小屋很安静。给对方留一句话，让今天多一点期待。</view>
+      <view class="waiting" wx:if="{{items.length}}"><view class="section-title">等你看看 <text class="count">{{items.length}}</text></view><view class="waiting-row" wx:for="{{items}}" wx:key="id" bindtap="detail" data-type="{{item.type}}" data-id="{{item.id}}"><view><text class="unread-dot" wx:if="{{item.unread}}"/>{{item.title}}<view class="small-label">{{item.locked?'还没到打开时间':item.subtitle}}</view></view><text>›</text></view></view>
+    </block>
+    <view wx:if="{{homeTaskRows.length}}" class="home-tasks"><view class="section-title">我们的约定</view><view wx:for="{{homeTaskRows}}" wx:key="id" class="waiting-row" bindtap="goHomeTasks" data-id="{{item.id}}"><view>{{item.title}}<view class="small-label">{{item.statusText}}</view></view><text>›</text></view></view>
+    <view class="section-title" wx:if="{{orders.length}}">正在安排</view>
+    <view class="order-sticky" wx:for="{{orders}}" wx:key="_id" bindtap="detail" data-type="order" data-id="{{item._id}}"><text>{{item.rewardName}}</text><text class="small-label">{{item.status==='pending'?'等小马接下':'小马安排中'}} ›</text></view>
+    <view wx:if="{{hubError}}" class="compact-note error" bindtap="retry">{{hubError}} · 重试</view>
+            <view wx:if="{{roomBound}}" class="room-surprises"><view class="section-title">藏在家里的线索</view><view wx:if="{{roomInboxError}}" class="room-inline-error" bindtap="moreRoomInbox">{{roomInboxError}} · 重试</view>
+      <view wx:for="{{roomInbox}}" wx:key="id" class="room-hint-card" data-id="{{item.id}}" bindtap="showRoomHint"><text class="hint-envelope">✉</text><view><view>{{item.hint}}</view><text>{{item.authorName}}留了一个线索 · 去小屋找找</text></view><text>↗</text></view>
+      <view wx:if="{{!roomInbox.length && !roomInboxLoading && !roomInboxError}}" class="room-empty">还没有等你发现的纸条。</view>
+      <button wx:if="{{roomInboxCursor}}" class="room-more" bindtap="moreRoomInbox" loading="{{roomInboxLoading}}" disabled="{{roomInboxLoading}}">看看更多线索</button></view>
+            <view class="home-letter-actions"><button data-page="Compose" bindtap="goRoom">写封信</button><button bindtap="openHomeNote">藏张纸条</button></view>
+            <button class="home-note-history" bindtap="openHomeActions">翻翻家里的纸条 ›</button>
+          </block>
+          <block wx:else>
+            <view wx:if="{{roomBound}}" class="room-surprises">
+              <view class="room-section-heading"><view><view class="section-title">藏在家里的小惊喜</view><view class="room-subtitle">留一张纸条，等对方在角落里找到。</view></view><button class="room-small-action" bindtap="toggleRoomForm">{{roomFormOpen?'收起':'藏一张'}}</button></view>
+              <view wx:if="{{roomFormOpen}}" class="room-note-form" id="home-room-form">
+        <view class="room-field-title">藏在哪里</view><picker mode="selector" range="{{roomLocations}}" range-key="name" value="{{roomLocationIndex}}" bindchange="chooseRoomLocation" disabled="{{roomBusy}}"><view class="room-location-picker">{{roomLocations[roomLocationIndex].name}}<text>⌄</text></view></picker>
+        <view class="room-field-title">给对方的提示</view><input class="room-input" value="{{roomDraftHint}}" maxlength="80" placeholder="比如：在小猫吃饭的地方找找" data-key="roomDraftHint" bindinput="roomDraftField" disabled="{{roomBusy}}" cursor-spacing="30"/>
+        <view class="room-field-title">找到后才能看到的话</view><textarea class="room-note-input" auto-height maxlength="1000" value="{{roomDraftText}}" placeholder="把想说的话藏在这里…" data-key="roomDraftText" bindinput="roomDraftField" disabled="{{roomBusy}}" cursor-spacing="36"/>
+        <button class="room-primary" bindtap="saveRoomSurprise" loading="{{roomBusy}}" disabled="{{roomBusy}}">藏好，等你来找</button>
+      </view>
+              <view class="room-history-tabs"><button class="{{roomHistoryTabId==='found'?'selected':''}}" data-tab="found" bindtap="roomHistoryTab">已找到</button><button class="{{roomHistoryTabId==='mine'?'selected':''}}" data-tab="mine" bindtap="roomHistoryTab">我藏的</button></view>
+      <block wx:if="{{roomHistoryTabId}}">
+        <view wx:for="{{roomHistory}}" wx:key="id" class="room-history-row" data-id="{{item.id}}" bindtap="readRoomHistory"><view><view>{{item.hint}}</view><text>{{item.locationName}} · {{item.dateLabel}}</text></view><text class="room-history-status">{{item.status==='found'?'已找到':'等对方发现'}} ›</text></view>
+        <view wx:if="{{roomHistoryError}}" class="room-inline-error">{{roomHistoryError}}</view>
+        <view wx:if="{{!roomHistory.length && !roomHistoryLoading && !roomHistoryError}}" class="room-empty">{{roomHistoryTabId==='found'?'找到的纸条会一直留在这里。':'你藏好的每一张纸条，都会留在这里。'}}</view>
+        <button wx:if="{{roomHistoryCursor || roomHistoryError || roomHistoryLoading}}" class="room-more" bindtap="moreRoomHistory" loading="{{roomHistoryLoading}}" disabled="{{roomHistoryLoading}}">{{roomHistoryError?'重新加载':'再看更早的纸条'}}</button>
+        <view wx:if="{{roomHistory.length && !roomHistoryCursor && !roomHistoryLoading}}" class="room-list-end">这些纸条都收好了。</view>
+      </block>
+            </view>
+          </block>
+        </view>
+      </scroll-view>
+    </view>
+  </block>
+  <block wx:if="{{roomBound && roomBookOpen}}">
+    <view class="room-object-backdrop" bindtap="closeRoomBook"></view>
+    <view class="room-book-view"><view class="room-book-art {{roomBookPage?'book-page-open':''}}" bindtap="turnRoomBookPage" aria-role="button" aria-label="{{roomBookPage?'合上这本书':'翻开这本书'}}"><view class="room-prop-cell"><view class="room-prop-atlas" style="left:{{roomBookPage?'-200%':'-100%'}};top:0"><room-art src="props-atlas" mode="scaleToFill"/></view></view></view><view class="room-object-actions"><button bindtap="turnRoomBookPage">{{roomBookPage?'合上':'翻开看看'}}</button><button bindtap="closeRoomBook">放回书架</button></view></view>
+  </block>
+  <block wx:if="{{roomBound && roomFrameOpen}}">
+    <view class="room-object-backdrop" bindtap="closeRoomFrame"></view>
+    <view class="room-frame-view"><view class="room-frame-art"><image wx:if="{{framePhoto}}" class="room-frame-photo" src="{{framePhoto}}" mode="aspectFit"/><view wx:else class="room-frame-original"><view class="room-frame-source"><room-art src="entry" mode="scaleToFill"/></view></view></view><view class="room-object-actions"><button data-page="Memories" bindtap="goRoom">翻翻我们的回忆</button><button bindtap="closeRoomFrame">放回相框</button></view></view>
+  </block>
+</view>

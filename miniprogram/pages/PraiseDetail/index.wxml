@@ -1,0 +1,11 @@
+<view class="detail-page">
+  <view class="state" wx:if="{{loading}}">正在读这句话…</view>
+  <view class="state" wx:elif="{{error}}"><view>{{error}}</view><button bindtap="retry">再试一次</button></view>
+  <view class="letter-sheet" wx:elif="{{entry}}">
+    <view class="letter-date">{{entry.dateText}}</view>
+    <view class="letter-to">写给 {{entry.toName}}</view>
+    <text class="letter-words" selectable>{{entry.reason || '那天的心意，也留在这里。'}}</text>
+    <view class="letter-from">{{entry.fromName}}</view>
+    <view class="letter-points" wx:if="{{entry.pointsText}}">那天的 {{entry.pointsText}}</view>
+  </view>
+</view>

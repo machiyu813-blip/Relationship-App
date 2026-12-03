@@ -1,0 +1,100 @@
+{
+  "version": 2,
+  "collections": [
+    "PointAccounts",
+    "PointHistory",
+    "Tasks",
+    "RewardOrders",
+    "BonusEntries",
+    "CoupleRequests",
+    "FavoriteOrders",
+    "ReadReceipts",
+    "ActivityEvents",
+    "WorldActivities",
+    "WorldCommands",
+    "WorldSpace",
+    "MediaAssets",
+    "WorldReplies",
+    "WorldMediaUploads",
+    "NotificationSettings",
+    "NotificationConsents",
+    "NotificationJobs",
+    "NotificationLocks"
+  ],
+  "cloudFunctions": [
+    "coupleApiV2",
+    "coupleWorld",
+    "coupleNoticeV2",
+    "notificationSweep"
+  ],
+  "retireAfterCutover": [
+    "addElement",
+    "deleteElement",
+    "editAvailable",
+    "editCredit",
+    "editStar",
+    "getElementById",
+    "getElementByOpenId",
+    "getList",
+    "getOpenId"
+  ],
+  "collectionRules": {
+    "read": false,
+    "write": false
+  },
+  "storageRules": {
+    "read": false,
+    "write": false
+  },
+  "indexes": {
+    "PointAccounts": [
+      "partnerRole"
+    ],
+    "PointHistory": [
+      "-createdAt"
+    ],
+    "BonusEntries": [
+      "-createdAt,-_id",
+      "toRole,-createdAt,-_id",
+      "fromRole,-createdAt,-_id"
+    ],
+    "Tasks": [
+      "status,-createdAt"
+    ],
+    "RewardOrders": [
+      "status,-createdAt",
+      "requesterRole,-createdAt"
+    ],
+    "FavoriteOrders": [
+      "ownerRole"
+    ],
+    "ReadReceipts": [
+      "type,sourceId"
+    ],
+    "WorldActivities": [
+      "-createdAt,-_id"
+    ],
+    "WorldReplies": [
+      "sourceId,-sequence"
+    ],
+    "WorldMediaUploads": [
+      "dueAt"
+    ],
+    "MediaAssets": [
+      "status,expiresAt"
+    ],
+    "ActivityEvents": [
+      "type,createdAt,_id",
+      "type,sourceId,createdAt,_id"
+    ],
+    "NotificationJobs": [
+      "status,nextAttemptAt",
+      "status,updatedAt",
+      "sourceId"
+    ]
+  },
+  "timers": {
+    "coupleWorld": "0 */30 * * * * *",
+    "notificationSweep": "0 */1 * * * * *"
+  }
+}

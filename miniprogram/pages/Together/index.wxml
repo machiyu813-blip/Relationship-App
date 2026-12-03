@@ -1,0 +1,19 @@
+<view class="room">
+  <image
+    class="hero"
+    src="/images/tasks-night-promise-hero.jpg"
+    mode="aspectFill"
+  />
+  <view class="heading">一起做点什么</view>
+  <button class="letter-entry" data-page="Compose" data-type="letter" bindtap="go"><view><view>写给你</view><view class="invitation-description">写一封信，或留一小段声音</view></view><text>›</text></button>
+  <view class="invitation-grid">
+    <button class="invitation-card" data-page="Compose" data-type="photo" bindtap="go"><view class="invitation-icon">▧</view><view>双人合拍</view><view class="invitation-description">同一个主题，交换彼此的视角</view><view class="invitation-link">放一张照片 ›</view></button>
+    <button class="invitation-card" data-page="Compose" data-type="decision" bindtap="go"><view class="invitation-icon">♡</view><view>一起决定</view><view class="invitation-description">各自挑喜欢的，看看心意有没有交集</view><view class="invitation-link">写几个选项 ›</view></button>
+  </view>
+  <button class="task-link" data-page="Tasks" bindtap="go">我们的约定与任务 <text>›</text></button>
+  <view class="heading">我们的互动</view>
+  <view wx:if="{{loading}}">正在读取…</view>
+  <view wx:elif="{{error}}" bindtap="retry">{{error}} · 重试</view>
+  <view wx:elif="{{!items.length}}" class="card">从一个小邀请开始吧。</view>
+  <view wx:for="{{items}}" wx:key="id" class="card activity-card" bindtap="detail" data-type="{{item.type}}" data-id="{{item.id}}"><view><view class="small">{{item.type==='letter'?'写给你':item.type==='photo'?'双人合拍':'一起决定'}}</view><view>{{item.title}}</view></view><text>›</text></view>
+</view>

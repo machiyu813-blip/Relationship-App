@@ -1,0 +1,14 @@
+@import "../../styles/world.wxss";
+
+.room .letter-content { padding: 38rpx 32rpx; margin: 30rpx 0; font-size: 30rpx; line-height: 2; border-radius: 6rpx 6rpx 26rpx 6rpx; }
+.detail-photo-pair { display: flex; gap: 20rpx; margin: 36rpx 0 24rpx; }
+.detail-photo-card { flex: 1; min-width: 0; padding: 12rpx 12rpx 24rpx; box-sizing: border-box; background: #fffdf7; box-shadow: 0 8rpx 26rpx rgba(78,66,44,.05); }
+.detail-photo { display: block; width: 100%; height: 340rpx; }
+.sealed-frame { display: flex; flex-direction: column; gap: 18rpx; box-sizing: border-box; justify-content: center; align-items: center; text-align: center; padding: 24rpx; color: #a09279; font-size: 24rpx; line-height: 1.7; background: #eee7d8; }
+.sealed-heart { font-size: 54rpx; }
+.photo-owner { text-align: center; margin-top: 20rpx; font-size: 27rpx; color: #7d816b; }
+.room .decision-choice { display: flex !important; align-items: center; gap: 16rpx; padding: 28rpx 24rpx; }
+.decision-result { background: #e6ebdc; color: #536c4d; padding: 32rpx; margin: 28rpx 0; font-size: 34rpx; line-height: 1.6; border-radius: 22rpx; text-align: center; }
+.reply-heading { margin-top: 44rpx; padding-top: 30rpx; border-top: 1rpx solid #e3ddcd; color: #6d795f; font-size: 28rpx; }
+.reply-card .small { margin-bottom: 8rpx; }
+.order-field { display: flex; justify-content: space-between; gap: 22rpx; margin-top: 16rpx; }
